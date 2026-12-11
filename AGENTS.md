@@ -72,7 +72,8 @@
 - Le critère n'est pas un score : *un fait réel s'écrit dans les formes, et une question bien
   posée reçoit **prouvé / réfuté / inconnu***.
 - **Drave** (`../Qtrinet/`) est la **colle transversale** : il fonctionne dans les trois régimes et
-  **permute** les modules dont le modèle est promu ; la promotion ultime aboutit au noyau.
+  **permute** les modules dont le modèle est promu ; la promotion ultime aboutit au noyau. Cible :
+  **Drave-natif**, moteur optimisé multi-mode (neuronal, flou, noyau).
   **Panini-FS** est l'**application** : compression à **dictionnaire = noyau + NIPADA** ; le flou est
   dans l'encodage, la **fermeture est déterministe** ; les patchs voyagent avec le contenu et
   **signalent** les motifs à ajouter au dictionnaire (`Dᵢ₊₁`) ; versions = **commits git** (SHA

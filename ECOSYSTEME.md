@@ -1,6 +1,6 @@
 # Écosystème Panini ↔ Drave — carte des projets
 
-**Version** : 0.9 — Q16/Q17/Q18 : git comme magasin de versions, nipada-public, corpus Nemotron
+**Version** : 0.10 — Drave-natif, auto-exploitation du noyau, intelligence = compression évolutive
 **Date** : 2026-12-11
 **Statut** : **descriptif**, non normatif. Ce fichier dit *qui fait quoi et comment les projets se
 lient* ; il ne tranche aucune décision de fond. En cas de conflit, `CONTEXTE-IA.md` fait foi.
@@ -28,6 +28,17 @@ les **permute** quand leur modèle est promu.
 en **rapidité** (exécution déterministe, sans recherche). La **permutation** est le geste
 d'exécution de la promotion — c'est le rôle de Drave. Protocole exact : **Q13**.
 
+**Chaque régime a aussi sa route d'évolution autonome.** La promotion est une dynamique
+**verticale** ; chaque étage progresse **horizontalement** de son côté — meilleurs modèles
+neuronaux, meilleures règles floues, plus de théorèmes au noyau. Un module peut donc s'améliorer
+sans changer d'étage.
+
+**Le noyau doit s'auto-exploiter.** Une preuve n'est pas seulement un fait : elle ouvre une
+**optimisation** — règle de réécriture, procédure de décision, spécialisation, cache, extraction.
+La machine de Turing prouve mais n'est pas efficace ; c'est la **réflexion** (prouver un décideur,
+puis l'exécuter) qui rend le noyau rapide. Sans auto-exploitation, « plus rapide au noyau » reste
+une intention — et le maillon est **entièrement à faire**.
+
 > **Trois régimes, pas deux.** Le noyau **prouve**, l'exécution floue **qualifie**, le neuronal
 > **propose**. Rien ne remonte comme preuve : une sortie neuronale est une **hypothèse** au régime
 > flou ; une hypothèse ne devient certitude que par **dérivation** au noyau.
@@ -40,10 +51,16 @@ d'exécution de la promotion — c'est le rôle de Drave. Protocole exact : **Q1
 > est une **addition** à la doctrine — amendement proposé, non appliqué. Statut logique de
 > l'intersection : **Q12**.
 
-### 1.2 Drave, transversal — la colle
+### 1.2 Drave — la colle, et Drave-natif — le moteur
 
-Drave n'**est** aucun des trois régimes : il fonctionne **dans tous**. C'est la **colle** qui permet
-de permuter les modules dont le modèle est promu, sans changer le pipeline.
+**Drave = moteur IA.** Dans son état actuel, c'est la **colle** : il n'**est** aucun des trois
+régimes, il fonctionne **dans tous**, et il permute les modules dont le modèle est promu. Sa cible
+est **Drave-natif** : un moteur **optimisé multi-mode** qui exécute nativement les trois régimes —
+neuronal, flou, noyau.
+
+**NIPADA est une source pour Drave-natif.** `nipada-public` porte le **savoir commun et public** ;
+des **forks privés** de `nipada-public` portent le **savoir confidentiel** et les dépôts privés. Le
+moteur consomme les deux, et ne publie que ce que la branche publique autorise.
 
 ```mermaid
 flowchart LR
@@ -62,6 +79,10 @@ flowchart LR
 > **Conséquence sur D3.** « Documentaire seulement » ne décrit plus la cible : si Drave permute des
 > modules Panini, il y a un **couplage d'exécution**. Sa forme — chargement de modules, adaptateurs,
 > API — reste à définir (**Q14**). Pour l'existant, aucun code partagé.
+
+> **Drave-natif (cible)** : l'optimisation multi-mode — les trois régimes exécutés nativement, sans
+> adaptateurs. C'est là que se joue la **rapidité** : le noyau y est **exploité** (réécriture,
+> réflexion, extraction), pas seulement vérifié. Relation avec Drave actuel : **Q22**.
 
 ### 1.3 Panini-FS — la compression à dictionnaire sémantique
 
@@ -128,6 +149,12 @@ interne, il ne peut pas fonder une revendication publiable.
 > se compresse quand le dictionnaire sait l'exprimer ; sinon il reste en littéral. Optimiser le taux
 > directement, c'est le piège (I5).
 
+> **La compression qui évolue est une forme d'intelligence** — à condition d'en faire une
+> **compréhension** par les **promotions** et les **recompressions**. Formule de travail : *la
+> compréhension est la compression qui survit à la promotion*. Deux garde-fous : le gain doit tenir
+> sur du contenu **inédit** (sinon c'est de la mémorisation), et la fonction doit **résister à la
+> preuve** (sinon c'est de la syntaxe).
+
 ### 1.4 Versionnement — git
 
 Le dictionnaire n'a pas de versioning maison : **c'est git**. Une version est un **commit** (ou un
@@ -137,7 +164,7 @@ tag) ; une archive référence le **SHA** du dictionnaire qui la décode.
 |---|---|
 | **commit / tag** | une version du dictionnaire (`Dᵢ`) |
 | **branche publique** | les versions dérivées de contenus **publiables** |
-| **branches privées** | les versions dérivées de corpus **privés ou confidentiels** |
+| **forks privés** de `nipada-public` | le **savoir confidentiel** : dépôts privés, branches privées |
 | **rebase** | le **ré-encodage** d'objets sur une nouvelle version — la migration |
 | **merge** | la combinaison de fonctions apprises sur des lignes différentes |
 | **historique** | la traçabilité des patchs et des fonctions ajoutées |
@@ -149,8 +176,9 @@ veut dire : garder les commits accessibles (branches privées, tags non publiés
 > **Rebase ≠ réécriture gratuite.** Ré-encoder une archive sur `Dᵢ₊₁` change sa représentation ; il
 > faut vérifier la **fidélité** avant de retirer `Dᵢ`, sinon l'archive devient indécodable.
 
-> **Public / privé.** Le corpus peut être privé ou confidentiel ; le dictionnaire qui en dérive le
-> reste. Le public ne voit que la branche publique — et **`nipada-public` en est la face publique**.
+> **Public / privé.** Le savoir **commun** vit dans `nipada-public` ; le savoir **confidentiel** vit
+> dans des **forks privés** de ce dépôt. Le dictionnaire qui dérive d'un corpus privé reste privé ;
+> le public ne voit que la face publique.
 
 > **Conséquence sur la publication des objets.** La visibilité d'une archive est **bornée par celle
 > de son dictionnaire**. Publier un objet encodé en privé exige soit de publier le dictionnaire
@@ -215,6 +243,7 @@ régimes.
 | Projet | Emplacement | Rôle | Dernier commit | État |
 |---|---|---|---|---|
 | **Drave** | `Qtrinet/` | **moteur d'inférence par flots** : bus d'événements, blocs substituables, AER | 2026-12-11 | actif |
+| **Drave-natif** (cible) | à situer | **moteur optimisé multi-mode** : neuronal, flou et noyau exécutés nativement | — | **cible** — D19 |
 | **drave-structures** | `Qtrinet/tools/structures/` | banc d'interprétations candidates → banque de structures validées | 2026-11-20 | actif |
 
 `drave-structures` est un submodule de Drave (URL locale). Sa sortie — des structures validées par
@@ -331,6 +360,10 @@ comprendre les décisions, pas pour orienter les suivantes.
 | **D16 — Boucle de versionnement** | Patchs dans le contenu → détection → **fonction** → `Dᵢ₊₁` → ré-encodage. **Extension conservatrice** ; les fonctions apprises sont des **candidats**, pas des formes du noyau. |
 | **D17 — Versionnement** | **git** : une version = un commit/tag ; une archive référence le **SHA** de son dictionnaire ; **branches privées** pour les corpus privés ; **rebase** = ré-encodage vérifié. |
 | **D18 — Évaluation** | Corpus public **inédit** (ex. [Nemotron](https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets)) **disjoint** de l'apprentissage ; une affirmation publique exige une preuve publique. |
+| **D19 — Drave-natif** | **Cible** de Drave : moteur **optimisé multi-mode** (neuronal, flou, noyau) exécutés nativement. |
+| **D20 — Évolution autonome** | Chaque régime a sa **route d'évolution propre**, en plus de l'enrichissement par promotion. |
+| **D21 — Auto-exploitation** | Chaque **preuve** ouvre une **optimisation** (réécriture, réflexion, extraction) ; le maillon est **à faire**. |
+| **D22 — NIPADA source** | `nipada-public` = savoir **commun** ; **forks privés** = savoir **confidentiel** ; Drave-natif consomme les deux. |
 
 ### 6.2 Point d'intégrité — constat corrigé
 
@@ -361,6 +394,10 @@ une réécriture.
 | **Q15** | **Seuil de non-couverture** : à partir de combien de patchs par contenu considère-t-on que le dictionnaire ne couvre pas ? — la production des patchs est **automatique**, côté encodeur | statut des patchs |
 | **Q19** | **Confidentialité** : publier un dictionnaire dérivé d'un corpus privé peut-il le divulguer ? Quelle règle de séparation public / privé, et que publie-t-on d'un dictionnaire privé ? | fuite par le dictionnaire |
 | **Q20** | Que publie exactement `nipada-public` : le graphe, la spécification API, et/ou les **fonctions** du dictionnaire ? | contenu de la face publique |
+| **Q21** | Par quoi commence l'**auto-exploitation du noyau** : réécriture, réflexion, extraction, cache ? | premier maillon de la rapidité |
+| **Q22** | **Drave-natif** remplace-t-il Drave, ou en est-il une branche/version ? | continuité du moteur |
+| **Q23** | Comment les **forks privés** se synchronisent-ils avec `nipada-public` (rebase/merge), et que publie-t-on du delta ? | savoir confidentiel |
+| **Q24** | « La compréhension est la compression qui survit à la promotion » : quel **test** distingue une fonction qui comprend d'une qui mémorise ? | critère de l'intelligence |
 
 ---
 
