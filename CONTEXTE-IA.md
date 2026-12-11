@@ -351,9 +351,13 @@ et qu'une première série d'entrées n'est pas écrite.
 Les documents suivants **existent, sont utiles, et ne prescrivent plus rien**. Ils servent à
 comprendre pourquoi des voies ont été abandonnées — et à ne pas les rouvrir.
 
+> **Archivé le 2026-12-11.** `docs/ouvrage/` (sauf `FONDATION-UNIVERSEL-VS-ENCYCLOPEDIQUE.md`) et
+> `docs/archive/` sont retirés du working tree. Les retrouver au tag `archive-2026-12-11` — voir
+> `ARCHIVE.md`. Les chemins ci-dessous restent valides **dans le tag**.
+
 | Document | Ce qu'il est | Statut |
 |---|---|---|
-| `docs/ouvrage/` (39 fichiers) | histoire du projet et registre critique des 472 théories convoquées | **archive** |
+| `docs/ouvrage/` (63 fichiers archivés) | histoire du projet et registre critique des 472 théories convoquées | **archive** |
 | `docs/ouvrage/SYNTHESE-OBJECTIFS-FINAUX.md` | les objectifs finaux mis à plat, leurs incompatibilités | **archive** |
 | `docs/ouvrage/VISION-TROIS-AXES.md` | les trois axes du langage et la finalité | référence (voir `PHILOSOPHIE.md`) |
 | `docs/ouvrage/PROGRAMME-FONDATIONS-PUIS-ENCYCLOPEDIE.md` | pourquoi la dérive s'est produite | **archive** |

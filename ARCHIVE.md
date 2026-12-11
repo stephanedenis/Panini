@@ -7,23 +7,6 @@ pour le retrouver.
 
 ---
 
-## 0. Préalable — ce qui n'est pas encore dans git
-
-« Tout est en git » n'est vrai que pour le contenu **suivi**. Cinq ensembles du dépôt `Panini` sont
-aujourd'hui **non suivis** : les retirer les perdrait.
-
-| Ensemble | Fichiers | État | Geste préalable |
-|---|---:|---|---|
-| `docs/ouvrage/` | 42 | **non suivi** | committer, puis tag + retrait |
-| `notebooks/formation/` | 4 | **non suivi** | committer, puis tag + retrait |
-| `signwriting-bloc-complet.png` | 1 | **non suivi** | committer, puis tag + retrait |
-| `signwriting-mains.png` | 1 | **non suivi** | committer, puis tag + retrait |
-| `signwriting-unicode-inventory.txt` | 1 | **non suivi** | committer, puis tag + retrait |
-
-**Règle** : on ne retire que ce qui est dans un commit. Le tag est posé **après** ce commit.
-
----
-
 ## 1. Convention de tag
 
 Avant tout retrait : `git tag archive-AAAA-MM-JJ` sur le dernier commit qui contient le contenu.
@@ -32,7 +15,7 @@ Le tag est poussé (`git push origin archive-AAAA-MM-JJ`) : il devient le point 
 Le commit de retrait **nomme le tag** dans son message :
 
 ```
-chore(archive): retire legacy/ du working tree — contenu au tag archive-2026-12-11
+chore(archive): retire legacy/ et docs/archive/ — contenu au tag archive-2026-12-11
 ```
 
 ---
@@ -50,36 +33,42 @@ chore(archive): retire legacy/ du working tree — contenu au tag archive-2026-1
 
 ---
 
-## 3. Inventaire — ce qui sort du working tree
+## 3. État d'exécution
 
-### 3.1 `Panini`
+### 3.1 `Panini` — **fait le 2026-12-11**, tag `archive-2026-12-11` (`1709e5dc`)
 
-| Ensemble | Chemin | Fichiers | Dans git | Sort |
-|---|---|---:|---|---|
-| Historique | `legacy/` | 3 615 | oui | tag + retrait |
-| Archives d'index | `docs/archive/` | 88 | oui | tag + retrait |
-| Journaux | `docs/journal-de-bord/` | 36 | oui | tag + retrait (garder l'année en cours) |
-| Ouvrage | `docs/ouvrage/` | 42 | **non** | committer, puis tag + retrait |
-| Formation | `notebooks/formation/` | 4 | **non** | committer, puis tag + retrait |
-| Images | `signwriting-*` | 3 | **non** | committer, puis tag + retrait |
-| Prototypes | `tech/`, `experiments/` | 3 | oui | trier avant de retirer |
+| Ensemble | Chemin | Fichiers | État |
+|---|---|---:|---|
+| Historique | `legacy/` | 3 615 | **retiré** |
+| Archives d'index | `docs/archive/` | 88 | **retiré** |
+| Ouvrage | `docs/ouvrage/` | 63 | **retiré** — 1 fichier conservé |
+| Référence normative | `docs/ouvrage/FONDATION-UNIVERSEL-VS-ENCYCLOPEDIQUE.md` | 1 | **conservé** (cité par `CONTEXTE-IA.md` §9 et §11) |
+| Journaux | `docs/journal-de-bord/` | 36 | **conservé** (année en cours) |
+| Formation | `notebooks/formation/` | 4 | **conservé** (négligeable) |
+| Images signwriting | `signwriting-*` | 3 | **conservé** (négligeable) |
+| Prototypes | `tech/`, `experiments/` | 3 | à trier |
 
-### 3.2 `research` (Panini-Research)
+Total retiré : **3 766 fichiers**.
 
-| Ensemble | Chemin | Fichiers | Dans git | Sort |
-|---|---|---:|---|---|
-| Archives de sessions | `archives/` | **44 063** | oui | tag + retrait |
-| Prototype Node | `tech/node/` | 5 888 | oui | tag + retrait |
-| Temporaires | `temp/` | 141 | oui | tag + retrait |
-| Encyclopédie | `nipada/encyclopedia/` | 18 608 | oui | **pas une archive** : release → `Nipada-Public` |
+### 3.2 `research` (Panini-Research) — à faire
 
-### 3.3 `Qtrinet` (Drave)
+| Ensemble | Chemin | Fichiers | Sort |
+|---|---|---:|---|
+| Archives de sessions | `archives/` | **44 063** | tag + retrait |
+| Prototype Node | `tech/node/` | 5 888 | tag + retrait |
+| Temporaires | `temp/` | 141 | tag + retrait |
+| Encyclopédie | `nipada/encyclopedia/` | 18 608 | **pas une archive** : release → `Nipada-Public` |
 
-| Ensemble | Chemin | Fichiers | Dans git | Sort |
-|---|---|---:|---|---|
-| Journaux | `journal/` | 1 189 | oui | tag + retrait (garder le mois courant) |
-| Rapports | `reports/` | 2 590 | oui | tag + retrait (garder les actifs) |
-| Sprints | `sprints/` | 31 | oui | tag + retrait |
+### 3.3 `Qtrinet` (Drave) — à faire
+
+| Ensemble | Chemin | Fichiers | Sort |
+|---|---|---:|---|
+| Journaux | `journal/` | 1 189 | tag + retrait (garder le mois courant) |
+| Rapports | `reports/` | 2 590 | tag + retrait (garder les actifs) |
+| Sprints | `sprints/` | 31 | tag + retrait |
+
+**En attente** : la branche `s/v7` porte un commit E40 déjà stagé par un autre flux. Le retrait
+attendra que ce chantier soit committé, pour ne pas l'embarquer.
 
 ### 3.4 `Panini-FS`
 
@@ -100,21 +89,15 @@ demande. C'est ce qui rend « tout est en git » tenable avec 56 Go d'historique
 | Complet | lourd (56 Go pour FS) | hors ligne |
 | Partiel (`blob:none`) | léger | en ligne, à la demande |
 
-Le `README` de chaque dépôt documente le mode partiel comme défaut.
-
 ---
 
-## 5. Vérification après retrait
+## 5. Vérification (exemple exécuté)
 
 ```bash
-# Le tag existe et contient bien l'ensemble annoncé
 git ls-tree -r --name-only archive-2026-12-11 -- legacy | wc -l   # 3 615
-
-# Le working tree ne le contient plus
 git ls-files legacy | wc -l                                        # 0
-
-# La récupération fonctionne
-git checkout archive-2026-12-11 -- legacy && ls legacy | head -3
+git ls-tree -r --name-only archive-2026-12-11 -- docs/ouvrage | wc -l  # 64
+git ls-files docs/ouvrage | wc -l                                  # 1
 ```
 
 ---

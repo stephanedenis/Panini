@@ -122,9 +122,9 @@
 
 | Zone | Volume | Pourquoi ne pas la lire |
 |---|---|---|
-| `docs/ouvrage/` | 42 fichiers | **archive** — histoire et registre critique, ne prescrit rien |
-| `docs/journal-de-bord/` | 35 fichiers | pour **dater** un fait, pas pour l'orienter |
-| `docs/archive/` | 122 entrées | archives, doublons d'index |
+| `docs/ouvrage/` | 63 fichiers **archivés** | **archive** au tag `archive-2026-12-11` ; seul `FONDATION-UNIVERSEL-VS-ENCYCLOPEDIQUE.md` reste |
+| `docs/journal-de-bord/` | 36 fichiers | pour **dater** un fait, pas pour l'orienter |
+| `docs/archive/` | 88 fichiers **archivés** | **archive** au tag `archive-2026-12-11` — voir `ARCHIVE.md` |
 | `research/archives*/`, `research/temp/` | — | archives de sessions |
 | `research/data/` (1,8 Go), `.venv*` (6 Go) | — | données et environnements, jamais du contexte |
 | Les **10 submodules dormants** (liste : `ECOSYSTEME.md` §2.1) | 5 à 27 fichiers chacun | échafaudages de 2025, sans contenu propre |
@@ -155,7 +155,7 @@ python3 scripts/noyau/etat.py
 | `docs/` | documentation, architecture, journaux, ouvrage (archive) |
 | `copilotage/` | directives d'agents (submodule, dormant) |
 | `data/`, `corpus/` | corpus et données (jamais du contexte) |
-| `legacy/`, `tech/`, `experiments/` | prototypes et historique — ne pas réutiliser sans raison |
+| `tech/`, `experiments/` | prototypes — ne pas réutiliser sans raison ; `legacy/` **archivé** (tag `archive-2026-12-11`) |
 
 ## 8. Si le piège revient
 

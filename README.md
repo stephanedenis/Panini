@@ -150,9 +150,11 @@ Panini/
 ├── corpus/ data/      # corpus et données
 ├── notebooks/         # exploration
 ├── experiments/ tech/ # prototypes
-├── scripts/ tools/    # outillage
-└── legacy/            # historique (ne pas réutiliser sans raison)
+└── scripts/ tools/    # outillage
 ```
+
+> `legacy/`, `docs/ouvrage/` et `docs/archive/` ont été **archivés** le 2026-12-11 : retirés du
+> working tree, conservés dans l'historique au tag `archive-2026-12-11`. Voir [`ARCHIVE.md`](ARCHIVE.md).
 
 ## 9. Démarrage rapide
 

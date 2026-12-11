@@ -31,10 +31,11 @@ Ce fichier **route**. Il ne fait pas autorité : voir `../CONTEXTE-IA.md` (norma
 
 ## 4. Archive — lire pour comprendre, jamais pour prescrire
 
-- [`ouvrage/`](ouvrage/) — *Panini, théories d'un projet (2025-2026)* : histoire et registre
-  critique des théories convoquées, reconstruits à partir du dépouillement des journaux de bord
-  (266 375 lignes). Point d'entrée : [`ouvrage/README.md`](ouvrage/README.md).
-- [`archive/`](archive/) — index et doublons des versions précédentes.
+- **Ouvrage et anciens index** : archivés le 2026-12-11 au tag `archive-2026-12-11` (63 + 88
+  fichiers). Récupération : `git checkout archive-2026-12-11 -- docs/ouvrage docs/archive`.
+  Voir [`../ARCHIVE.md`](../ARCHIVE.md). Seul
+  [`ouvrage/FONDATION-UNIVERSEL-VS-ENCYCLOPEDIQUE.md`](ouvrage/FONDATION-UNIVERSEL-VS-ENCYCLOPEDIQUE.md)
+  reste dans le working tree.
 - Documents antérieurs au contexte normatif (2025 – janvier 2026), **remplacés** par
   `../ECOSYSTEME.md` :
   [`ARCHITECTURE_REAL_6PROJECTS.md`](ARCHITECTURE_REAL_6PROJECTS.md) (6 projets, Pensine urgent),
