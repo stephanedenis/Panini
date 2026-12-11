@@ -442,6 +442,8 @@ une réécriture.
 - `PHILOSOPHIE.md` — les trois axes du langage.
 - `AGENTS.md` — routage opérationnel du dépôt hôte.
 - `research/AGENTS.md` — routage du laboratoire (noyau, NIPADA, journaux).
+- `ECOSYSTEME.md` — la carte (ce fichier).
+- `STRUCTURE-CIBLE.md` — proposition de refonte des dépôts (à valider).
 - `Qtrinet/AGENTS.md` — routage Drave ; `Qtrinet/docs/methode/panini-nipada.md` — la règle de
   confrontation vue de Drave.
 

@@ -98,6 +98,7 @@
 | **Corpus, données, référentiels** | `research/docs/directives/REFERENTIELS.md` | `research/docs/directives/CARTE_DEPOT.md` |
 | **Journal de bord** | `research/docs/directives/JOURNAUX_DE_BORD.md` | `date '+%Y-%m-%d'` **avant** d'écrire |
 | **Écosystème, statut d'un module, lien avec Drave** | `ECOSYSTEME.md` | le `README` du module concerné |
+| **Restructuration des dépôts** | `STRUCTURE-CIBLE.md` | `DECISIONS.md` (à créer) |
 | **Reprise de session, autonomie** | `research/docs/directives/ENVIRONNEMENT_ET_AUTONOMIE.md` | — |
 | **Doute sur l'avancement** | `python3 research/scripts/noyau/etat.py` | `research/docs/noyau/CHANTIERS.md` |
 | **Drave** | `../Qtrinet/AGENTS.md` | `../Qtrinet/docs/methode/panini-nipada.md` |
