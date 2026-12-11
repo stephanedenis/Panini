@@ -444,6 +444,7 @@ une réécriture.
 - `research/AGENTS.md` — routage du laboratoire (noyau, NIPADA, journaux).
 - `ECOSYSTEME.md` — la carte (ce fichier).
 - `STRUCTURE-CIBLE.md` — proposition de refonte des dépôts (à valider).
+- `ARCHIVE.md` — index des contenus retirés du working tree (tag + chemin + commande).
 - `Qtrinet/AGENTS.md` — routage Drave ; `Qtrinet/docs/methode/panini-nipada.md` — la règle de
   confrontation vue de Drave.
 
