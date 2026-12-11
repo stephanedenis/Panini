@@ -1,6 +1,6 @@
 # Écosystème Panini ↔ Drave — carte des projets
 
-**Version** : 0.12 — Q22/Q25 : « natif » = qualité de modèle, MoE et domaine de validité
+**Version** : 0.13 — noyau à couches, universalité du domaine, refus des universaux nommés
 **Date** : 2026-12-11
 **Statut** : **descriptif**, non normatif. Ce fichier dit *qui fait quoi et comment les projets se
 lient* ; il ne tranche aucune décision de fond. En cas de conflit, `CONTEXTE-IA.md` fait foi.
@@ -46,6 +46,20 @@ sans changer d'étage.
 La machine de Turing prouve mais n'est pas efficace ; c'est la **réflexion** (prouver un décideur,
 puis l'exécuter) qui rend le noyau rapide. Sans auto-exploitation, « plus rapide au noyau » reste
 une intention — et le maillon est **entièrement à faire**.
+
+**Le noyau échappe à la mémorisation par partition.** Là où un expert se spécialise sur un contenu,
+un fait mathématique vaut sur **toute la classe de structures** que décrivent ses hypothèses. Son
+`D` n'est pas un pré carré : c'est une **classe**.
+
+**Un noyau à couches.** Les faits se stratifient par la **force de leurs hypothèses** (au sens de la
+mathématique inverse) : plus les hypothèses sont faibles, plus `D` est large, plus le fait est
+universel — et moins il dit. Le noyau utile vit dans les faits à hypothèses **structurelles** :
+généraux sans être vides.
+
+> **L'universalité est une propriété du domaine, pas du vocabulaire.** Les universaux nommés — V14,
+> dhātus, racines sanskrites — sont des **candidats questionnables**, pas des fondations. Le `D`
+> universel n'est pas une liste de primitives : c'est la classe des structures où les formes
+> tiennent **sans hypothèse de contenu**.
 
 > **Trois régimes, pas deux.** Le noyau **prouve**, l'exécution floue **qualifie**, le neuronal
 > **propose**. Rien ne remonte comme preuve : une sortie neuronale est une **hypothèse** au régime
@@ -383,6 +397,7 @@ comprendre les décisions, pas pour orienter les suivantes.
 | **D23 — Unité de promotion** | Le **fait** : un modèle, un module de patchage ou une fonction ne montent que par le fait qui les justifie. L'utilité **motive** ; le fait **autorise**. |
 | **D24 — Hôte** | **Drave est l'hôte, toujours** : les modules Panini s'exécutent dans Drave. Couplage **hôte / invité**, unidirectionnel. |
 | **D25 — MoE** | Drave s'optimise en **mixture d'experts** ; le **domaine de validité des faits** est la clé de routage. |
+| **D26 — Noyau à couches** | Les faits se stratifient par la **force des hypothèses** ; l'universalité est une propriété du **domaine** (`D`), pas du vocabulaire. Les universaux nommés restent des **candidats**. |
 
 ### 6.2 Point d'intégrité — constat corrigé
 
@@ -416,6 +431,8 @@ une réécriture.
 | **Q23** | Comment les **forks privés** se synchronisent-ils avec `nipada-public` (rebase/merge), et que publie-t-on du delta ? | savoir confidentiel |
 | **Q24** | « La compréhension est la compression qui survit à la promotion » : quel **test** distingue une fonction qui comprend d'une qui mémorise ? | critère de l'intelligence |
 | **Q25** | **Frontière du domaine** : quel **seuil de patchs** définit l'appartenance à `D` (même seuil que Q15), et comment `D` est-il **vérifié à l'exécution** pour router les experts ? | routage MoE |
+| **Q26** | **Couche d'un fait** : quelles hypothèses comptent comme **structurelles**, et quel niveau est le plus utile (général sans être vide) ? | universalité graduée |
+| **Q27** | **Couches de réflexion** : quel méta-niveau faut-il pour que le noyau s'auto-exploite (prouver un décideur, l'exécuter) ? | auto-exploitation |
 
 ---
 

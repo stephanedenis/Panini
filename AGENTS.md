@@ -28,11 +28,12 @@
    → langages de modélisation.
 3. **Trois régimes, une échelle de promotion** : **neuronal** (propose, non optimisé) → **flou
    exécutable** (NIPADA : qualifie, tolère l'incertitude, peut conclure par **intersection de
-   faits**) → **noyau** (prouve : banque de faits opérationnels, type Lean/MathLib). L'unité de
-   promotion est le **fait** (modèle éprouvé, module de patchage ou fonction utile : ils ne montent
-   que par le fait qui les justifie). La **promotion ultime** est l'entrée au noyau : fiabilité +
-   rapidité. Rien ne remonte comme preuve : une sortie neuronale reste une hypothèse jusqu'à
-   dérivation.
+   faits**) → **noyau** (prouve : banque de faits opérationnels, type Lean/MathLib, **stratifié par
+   la force des hypothèses**). L'unité de promotion est le **fait** (modèle éprouvé, module de
+   patchage ou fonction utile : ils ne montent que par le fait qui les justifie). La **promotion
+   ultime** est l'entrée au noyau : fiabilité + rapidité. L'universalité est une propriété du
+   **domaine**, pas du vocabulaire. Rien ne remonte comme preuve : une sortie neuronale reste une
+   hypothèse jusqu'à dérivation.
 4. **Pureté du noyau** : un schéma n'est universel que s'il ne contient **aucun nom propre ni
    constante du monde**. Le jour où l'on y écrit « ÊTRE », il a cessé d'être universel.
 5. **Pont** : écrire une entrée, c'est remplacer les variables par des constantes ; si écrire exige
