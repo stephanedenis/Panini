@@ -1,0 +1,5 @@
+_check/
+_pdfbuild/
+_build/
+__pycache__/
+*.pyc
