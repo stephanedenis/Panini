@@ -1,5 +1,8 @@
 # Architecture de l'Écosystème Panini (6 Projets)
 
+> ⚠️ **Archive — ne fait plus autorité.** Rédigé le 2025-12-24, avant le contexte normatif de
+> septembre 2026. Carte à jour : [`../ECOSYSTEME.md`](../ECOSYSTEME.md) ; motifs : §5.
+
 **Version**: 2.0 (Reality-based)  
 **Date**: 2025-12-24  
 **Status**: 🟡 MVP Phase / Urgent Launch Phase

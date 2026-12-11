@@ -1,5 +1,8 @@
 # 🚀 PANINI ECOSYSTEM ROADMAP - PHASED EXECUTION
 
+> ⚠️ **Archive — ne fait plus autorité.** Rédigé en janvier 2026, avant le contexte normatif de
+> septembre 2026. Carte à jour : [`../ECOSYSTEME.md`](../ECOSYSTEME.md) ; motifs : §5.
+
 **Version**: 1.0  
 **Scope**: 4 phases over 6+ months  
 **Start Date**: January 2026  

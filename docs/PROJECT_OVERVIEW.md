@@ -1,5 +1,8 @@
 # 🎯 VUE D'ENSEMBLE PROJET - PaniniFS-Research
 
+> ⚠️ **Archive — ne fait plus autorité.** Vue de 2025, antérieure au contexte normatif de
+> septembre 2026. Carte à jour : [`../ECOSYSTEME.md`](../ECOSYSTEME.md).
+
 ## 📖 **CONTEXTE GÉNÉRAL**
 
 ### **Objectif Principal**

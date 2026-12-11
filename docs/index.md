@@ -1,23 +1,43 @@
-# Index de la Documentation Panini
+# Index de la documentation
 
-Bienvenue dans le centre de documentation consolidé de l'écosystème Panini. Les archives redondantes ont été déplacées pour garantir une source de vérité unique.
+Ce fichier **route**. Il ne fait pas autorité : voir `../CONTEXTE-IA.md` (normatif) et
+`../ECOSYSTEME.md` (carte des projets).
 
-## Architecture et Responsabilités
-- [Architecture Complète (6 Projets / 9 Submodules)](ARCHITECTURE_REAL_6PROJECTS.md) - **La source de vérité absolue sur la structure.**
-- [Matrice de Responsabilités](PROJECT_RESPONSIBILITY_MATRIX.md) - Rôles stricts des modules et frontières.
-- [Architecture Standard](ARCHITECTURE_STANDARD.md)
-- [Aperçu du Projet (Overview)](PROJECT_OVERVIEW.md)
+## 1. Normes et cartes
 
-## Stratégie et Roadmap
-- [Roadmap en 4 Phases](ROADMAP_PHASED_4PHASES.md) - Plan d'implémentation macro.
-- [Roadmap de Recherche](ROADMAP-RECHERCHE.md) - Laboratoire et explorations sémantiques.
-- [Plan Stratégique](PLAN_STRATEGIQUE_RECHERCHES_CROISEES.md)
+| Document | Rôle |
+|---|---|
+| [`../CONTEXTE-IA.md`](../CONTEXTE-IA.md) | **normatif** — finalité, interdits, critère d'arrêt |
+| [`../PHILOSOPHIE.md`](../PHILOSOPHIE.md) | les trois axes du langage |
+| [`../AGENTS.md`](../AGENTS.md) | routage opérationnel (tâche → document) |
+| [`../ECOSYSTEME.md`](../ECOSYSTEME.md) | **carte des projets** Panini ↔ Drave, statuts, flux |
 
-## Sémantique & Recherche
-- [Données Phonétiques](DONNEES_PHONETIQUE_DEVELOPPEMENTALE.md)
-- [Synthèse Conceptuelle](SYNTHESE_CONCEPTUELLE_INTEGRATIVE.md)
-- [Synthèse de Recherche](SYNTHESE-RECHERCHE.md)
-- [Plan Étude Protoathéistes](PLAN_ETUDE_PROTOATHEISTES_v0.1.0.md)
+## 2. Recherche — le laboratoire
 
-## Journaux et Suivis
-- Le [Journal de Bord](journal-de-bord/) centralise **toutes** les actions de développement et d'architecture. Obligatoire avant chaque commit.
+| Document | Rôle |
+|---|---|
+| [`../research/AGENTS.md`](../research/AGENTS.md) | routage du laboratoire (noyau, NIPADA, journaux) |
+| [`../research/docs/noyau/J4_CATALOGUE.md`](../research/docs/noyau/J4_CATALOGUE.md) | théorèmes du noyau |
+| [`../research/docs/noyau/VALIDATIONS.md`](../research/docs/noyau/VALIDATIONS.md) | historique des runs de validation |
+| [`../research/docs/noyau/CHANTIERS.md`](../research/docs/noyau/CHANTIERS.md) | statut et priorités |
+| [`../research/docs/ARCHITECTURE_NOYAU_NIPADA_v2.0.md`](../research/docs/ARCHITECTURE_NOYAU_NIPADA_v2.0.md) | vocabulaire noyau / couche descriptive |
+
+## 3. Documentation active
+
+- [`panini/`](panini/) — références, découvertes, publications, méthodologie.
+- [`rapports/`](rapports/) — rapports datés.
+- [`TESTS_OPTIMISES.md`](TESTS_OPTIMISES.md) — commandes et durées des tests.
+- [`journal-de-bord/`](journal-de-bord/) — décisions datées. **Pour dater, pas pour orienter.**
+
+## 4. Archive — lire pour comprendre, jamais pour prescrire
+
+- [`ouvrage/`](ouvrage/) — *Panini, théories d'un projet (2025-2026)* : histoire et registre
+  critique des théories convoquées, reconstruits à partir du dépouillement des journaux de bord
+  (266 375 lignes). Point d'entrée : [`ouvrage/README.md`](ouvrage/README.md).
+- [`archive/`](archive/) — index et doublons des versions précédentes.
+- Documents antérieurs au contexte normatif (2025 – janvier 2026), **remplacés** par
+  `../ECOSYSTEME.md` :
+  [`ARCHITECTURE_REAL_6PROJECTS.md`](ARCHITECTURE_REAL_6PROJECTS.md) (6 projets, Pensine urgent),
+  [`PROJECT_RESPONSIBILITY_MATRIX.md`](PROJECT_RESPONSIBILITY_MATRIX.md),
+  [`ROADMAP_PHASED_4PHASES.md`](ROADMAP_PHASED_4PHASES.md),
+  [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md).

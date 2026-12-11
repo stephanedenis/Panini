@@ -1,5 +1,8 @@
 # 📋 PANINI ECOSYSTEM - PROJECT RESPONSIBILITY MATRIX
 
+> ⚠️ **Archive — ne fait plus autorité.** Rédigé le 2026-01-01, avant le contexte normatif de
+> septembre 2026. Carte à jour : [`../ECOSYSTEME.md`](../ECOSYSTEME.md) ; motifs : §5.
+
 **Version**: 1.0  
 **Date**: January 1, 2026  
 **Purpose**: Clear ownership, entry points, and decision-making authority for each project

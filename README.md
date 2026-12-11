@@ -86,6 +86,8 @@ preuve de parenté — c'est une hypothèse.
 
 ## 6. Drave — le pendant statistique
 
+> Carte à jour des projets, statuts et flux : [`ECOSYSTEME.md`](ECOSYSTEME.md).
+
 **Drave** ([`github.com/stephanedenis/drave`](https://github.com/stephanedenis/drave),
 checkout local `../Qtrinet/`) est un **moteur d'inférence centré sur les flots de données** :
 les activations d'un réseau sont des **faits** (« le neurone 2 539 de la couche 23 a valu
@@ -94,12 +96,15 @@ neuromorphiques). Conséquence : le coût du calcul devient proportionnel à l'*
 pas à la taille du modèle ; le modèle devient **décomposable**, **répartissable** et
 **observable** (rejouable, comparable).
 
-**Le lien, tel que les deux projets le formulent** (source : `Qtrinet/docs/agent/panini-nipada.md`) :
+**Le lien, tel que les deux projets le formulent** (source : `Qtrinet/docs/methode/panini-nipada.md`) :
 
 > Panini et NIPADA poursuivent le **même objectif par une approche complémentaire** :
 > Panini décompose le texte en 14 atomes sémantiques, NIPADA le fait tourner comme un tissu
 > computationnel — **algébrique, là où Drave est statistique**. Ils tiennent le système
 > linguistique et généralisent une généalogie des langues, dialectes et styles.
+
+*Citation de Drave. Dans `CONTEXTE-IA.md` §6, les 14 atomes sont des **candidats** de la couche
+descriptive, pas une fondation — la formulation ci-dessus ne doit pas être lue comme un acquis.*
 
 Concrètement :
 
@@ -116,14 +121,16 @@ publié (docs, journaux, `git log`) et confronter — la théorie va dans leur
 ## 7. Écosystème et dépôts
 
 Panini est un **dépôt hôte** : le laboratoire vit dans le submodule `research`, et les
-composants d'infrastructure sont des submodules (`modules/`).
+composants d'infrastructure sont des submodules (`modules/`). **Statut réel de chaque submodule
+(actif / dormant) : [`ECOSYSTEME.md`](ECOSYSTEME.md) §2** — la liste ci-dessous ne dit que le rôle.
 
 | Submodule | Rôle |
 |---|---|
 | `research/` | **laboratoire** : noyau formel, NIPADA, corpus, philosophie |
-| `modules/core/filesystem` | stockage sémantique (Panini-FS) |
-| `modules/core/semantic`, `modules/core/knowledge` | noyau sémantique, base de connaissances |
-| `modules/ontowave` | visualisation ontologique |
+| `modules/core/filesystem` | interface de virtualisation + stockage atomique (Panini-FS) — en attente |
+| `modules/core/semantic` | noyau sémantique (dormant) |
+| `modules/core/knowledge` | miroir de l'encyclopédie (nipada-public) — gelé |
+| `modules/ontowave` | affichage sémantique et neuronal (OntoWave) — en attente |
 | `modules/orchestration/{cloud,execution,colab}` | orchestration et exécution |
 | `modules/reactive/ultra-reactive` | couche réactive |
 | `modules/data/{ingestion,attribution}` | ingestion, registre d'attribution |
@@ -154,8 +161,8 @@ git clone --recursive https://github.com/stephanedenis/Panini.git
 cd Panini
 
 # Environnement Python
-python3.13 -m venv .venv313
-source .venv313/bin/activate
+python3.13 -m venv .venv
+source .venv/bin/activate
 pip install -e .
 
 # Le laboratoire
@@ -166,13 +173,15 @@ python3 scripts/noyau/etat.py                                  # état des chant
 
 ## 10. Documentation
 
-- [**Index**](docs/index.md) — point d'entrée unique
-- [**Architecture**](docs/ARCHITECTURE_REAL_6PROJECTS.md) · [**Vue projet**](docs/PROJECT_OVERVIEW.md)
+- [**Carte des projets**](ECOSYSTEME.md) — Panini ↔ Drave, statuts, flux
+- [**Routage agents**](AGENTS.md) — quelle tâche lit quel document
+- [**Index de la documentation**](docs/index.md)
 - [**Journal de bord**](docs/journal-de-bord/) — décisions datées, y compris les corrections
 - [**Noyau : catalogue des théorèmes**](research/docs/noyau/J4_CATALOGUE.md) · [**validations**](research/docs/noyau/VALIDATIONS.md) · [**chantiers**](research/docs/noyau/CHANTIERS.md)
 - [**Cadres théoriques**](research/docs/CADRES_THEORIQUES_ET_IDEES_ORIGINALES.md) · [**critique interne**](research/docs/CRITIQUE_NIPADA_2026-07-14.md)
 - [**`CONTEXTE-IA.md`**](CONTEXTE-IA.md) — contexte normatif · [**`PHILOSOPHIE.md`**](PHILOSOPHIE.md)
 - `research/AGENTS.md` — routage pour les agents (léger, par tâche)
+- *Archive* : [`docs/ARCHITECTURE_REAL_6PROJECTS.md`](docs/ARCHITECTURE_REAL_6PROJECTS.md) (2025, remplacé)
 
 ## 11. Conventions de travail
 
