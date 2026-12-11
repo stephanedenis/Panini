@@ -28,9 +28,11 @@
    → langages de modélisation.
 3. **Trois régimes, une échelle de promotion** : **neuronal** (propose, non optimisé) → **flou
    exécutable** (NIPADA : qualifie, tolère l'incertitude, peut conclure par **intersection de
-   faits**) → **noyau** (prouve : banque de faits opérationnels, type Lean/MathLib). La **promotion
-   ultime est l'entrée au noyau** : fiabilité + rapidité. Rien ne remonte comme preuve : une sortie
-   neuronale reste une hypothèse jusqu'à dérivation.
+   faits**) → **noyau** (prouve : banque de faits opérationnels, type Lean/MathLib). L'unité de
+   promotion est le **fait** (modèle éprouvé, module de patchage ou fonction utile : ils ne montent
+   que par le fait qui les justifie). La **promotion ultime** est l'entrée au noyau : fiabilité +
+   rapidité. Rien ne remonte comme preuve : une sortie neuronale reste une hypothèse jusqu'à
+   dérivation.
 4. **Pureté du noyau** : un schéma n'est universel que s'il ne contient **aucun nom propre ni
    constante du monde**. Le jour où l'on y écrit « ÊTRE », il a cessé d'être universel.
 5. **Pont** : écrire une entrée, c'est remplacer les variables par des constantes ; si écrire exige
@@ -71,15 +73,16 @@
   fiabilité + rapidité. Rien ne remonte comme preuve sans dérivation.
 - Le critère n'est pas un score : *un fait réel s'écrit dans les formes, et une question bien
   posée reçoit **prouvé / réfuté / inconnu***.
-- **Drave** (`../Qtrinet/`) est la **colle transversale** : il fonctionne dans les trois régimes et
-  **permute** les modules dont le modèle est promu ; la promotion ultime aboutit au noyau. Cible :
-  **Drave-natif**, moteur optimisé multi-mode (neuronal, flou, noyau).
+- **Drave** (`../Qtrinet/`) est l'**hôte, toujours** : les modules Panini s'exécutent dans Drave, qui
+  fonctionne dans les trois régimes et **permute** les modules dont le fait est promu ; la promotion
+  ultime aboutit au noyau. Cible : **Drave-natif**, moteur optimisé multi-mode (neuronal, flou,
+  noyau).
   **Panini-FS** est l'**application** : compression à **dictionnaire = noyau + NIPADA** ; le flou est
   dans l'encodage, la **fermeture est déterministe** ; les patchs voyagent avec le contenu et
   **signalent** les motifs à ajouter au dictionnaire (`Dᵢ₊₁`) ; versions = **commits git** (SHA
   référencé par l'archive), branches privées pour les corpus privés ; taux = instrument.
   **OntoWave** affiche. Le lien est documentaire
-  dans l'existant ; la cible est un couplage d'exécution (Q14). Carte : `ECOSYSTEME.md`.
+  dans l'existant ; la cible est un couplage d'exécution, **Drave hôte** (D24). Carte : `ECOSYSTEME.md`.
 - Les documents de 2025 (« 6 projets », Pensine urgent, NIPADA NP-complet) sont **périmés** —
   liste et motifs dans `ECOSYSTEME.md` §5.
 

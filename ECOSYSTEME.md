@@ -1,6 +1,6 @@
 # Écosystème Panini ↔ Drave — carte des projets
 
-**Version** : 0.10 — Drave-natif, auto-exploitation du noyau, intelligence = compression évolutive
+**Version** : 0.11 — Q13/Q14 : le fait comme unité de promotion, Drave comme hôte
 **Date** : 2026-12-11
 **Statut** : **descriptif**, non normatif. Ce fichier dit *qui fait quoi et comment les projets se
 lient* ; il ne tranche aucune décision de fond. En cas de conflit, `CONTEXTE-IA.md` fait foi.
@@ -18,15 +18,23 @@ les **permute** quand leur modèle est promu.
 
 ### 1.1 Les trois régimes — une échelle de promotion
 
-| Régime | Ce que le module fait | Ce qu'il garantit | Promotion |
+| Régime | Statut du **fait** | Ce qu'il garantit | Promotion |
 |---|---|---|---|
-| **Neuronal** | infère, apprend | une **proposition** | → flou, quand son modèle est validé |
-| **Flou exécutable** (NIPADA) | exécute, qualifie (degrés [0,1], Ł3) | une **opération** tolérante à l'incertitude | → noyau, quand la dérivation est possible |
-| **Noyau** | prouve, exécute | une **certitude** — banque de faits prouvés et opérationnels, type Lean/MathLib | — (sommet) |
+| **Neuronal** | une **proposition** | rien de garanti | → flou, quand le fait est **qualifié** (source, degré) |
+| **Flou exécutable** (NIPADA) | une **hypothèse qualifiée** (degré [0,1], Ł3) | une **opération** tolérante à l'incertitude | → noyau, quand le fait est **démontré** |
+| **Noyau** | une **certitude** — close et démontrée | la **fiabilité** | — (sommet) |
 
-**La promotion ultime est l'entrée au noyau** : on y gagne en **fiabilité** (le fait est prouvé) et
-en **rapidité** (exécution déterministe, sans recherche). La **permutation** est le geste
-d'exécution de la promotion — c'est le rôle de Drave. Protocole exact : **Q13**.
+**Ce qui est promu est le fait, pas l'artefact.** Un **modèle éprouvé**, un **module de patchage**,
+une **fonction utile** : chacun ne monte que **par le fait qui le justifie** — l'artefact est le
+témoin d'exécution du fait. Et un fait est **empirique** (mesuré, avec son dispositif) ou
+**démontré** (prouvé) : seul le démontré entre au noyau.
+
+> **L'utilité motive la recherche du fait ; elle ne l'autorise pas.** Une fonction qui réduit la
+> taille est *utile* — cela justifie qu'on cherche le fait ; cela ne tient pas lieu de fait.
+
+**La promotion ultime est l'entrée au noyau** : le **fait** y devient **certitude** — fiabilité (il
+est démontré) et rapidité (son exécution est déterministe, sans recherche). La **permutation** est le
+geste d'exécution de la promotion — c'est le rôle de Drave. Domaine de validité : **Q25**.
 
 **Chaque régime a aussi sa route d'évolution autonome.** La promotion est une dynamique
 **verticale** ; chaque étage progresse **horizontalement** de son côté — meilleurs modèles
@@ -76,13 +84,16 @@ flowchart LR
 | la **permutation** des modules promus | le noyau où la promotion ultime aboutit |
 | l'exécution dans **tous** les régimes | la **fiabilité** et la **rapidité** au sommet |
 
-> **Conséquence sur D3.** « Documentaire seulement » ne décrit plus la cible : si Drave permute des
-> modules Panini, il y a un **couplage d'exécution**. Sa forme — chargement de modules, adaptateurs,
-> API — reste à définir (**Q14**). Pour l'existant, aucun code partagé.
+> **Conséquence sur D3 — Drave est l'hôte, toujours.** Les modules Panini s'exécutent **dans**
+> Drave ; le couplage est **hôte / invité**, unidirectionnel. Ce n'est pas un échange documentaire :
+> c'est une **incorporation**. La forme du chargement reste à définir ; le sort des services est
+> **Q9**.
 
 > **Drave-natif (cible)** : l'optimisation multi-mode — les trois régimes exécutés nativement, sans
 > adaptateurs. C'est là que se joue la **rapidité** : le noyau y est **exploité** (réécriture,
-> réflexion, extraction), pas seulement vérifié. Relation avec Drave actuel : **Q22**.
+> réflexion, extraction), pas seulement vérifié. Conséquence de D23 : il tient un **registre des
+> faits** et ne permute un module que sur le **fait** qui le justifie. Relation avec Drave actuel :
+> **Q22**.
 
 ### 1.3 Panini-FS — la compression à dictionnaire sémantique
 
@@ -313,9 +324,9 @@ Tant qu'ils ne le sont pas, **D3 reste vrai pour l'existant**.
 3. **La théorie est datée.** Un résultat Drave qui contredit une affirmation Panini se traite par
    une entrée de journal, pas par une réécriture silencieuse.
 4. **Dépendance de build : aucune aujourd'hui, un couplage d'exécution demain.** L'existant ne
-   s'importe pas d'un dépôt à l'autre. Mais si Drave **permute des modules Panini** (§1.2), il y a
-   un couplage : sa forme — chargement de modules, adaptateurs, API — reste à définir (Q14). Cette
-   bascule se tranche dans la révision Drave (D11) ; elle ne se suppose pas.
+   s'importe pas d'un dépôt à l'autre. Mais **Drave est l'hôte** (D24) : les modules Panini
+   s'exécutent dans Drave, et la forme du chargement reste à définir. Cette bascule se tranche dans
+   la révision Drave (D11) ; elle ne se suppose pas.
 
 ---
 
@@ -344,7 +355,7 @@ comprendre les décisions, pas pour orienter les suivantes.
 |---|---|
 | **D1 — Périmètre** | Panini + `research`, Drave + `drave-structures`, Panini-FS, OntoWave, nipada-public. |
 | **D2 — Dormants** | Les 10 submodules de 2025 sont marqués **dormants** ; `.gitmodules` n'est pas modifié. |
-| **D3 — Lien Panini ↔ Drave** | **Aucun code partagé dans l'existant** ; la cible est un **couplage d'exécution** (Drave permute des modules Panini) — forme à définir (Q14). |
+| **D3 — Lien Panini ↔ Drave** | **Aucun code partagé dans l'existant** ; la cible est un **couplage d'exécution** — **Drave est l'hôte** (D24). La forme du chargement reste à définir. |
 | **D4 — Hors périmètre** | Pensine, `lig-*`/`fonofonts`, `copilotage` : hors carte (§2.3), citables comme voisins. |
 | **D5 — Lecture** | Deux modes : exécution (`AGENTS.md` + §1.1) / fond (`CONTEXTE-IA.md` intégral). Amendement §0.1. |
 | **D6 — Qtrinet** | Checkout canonique de `drave` (origin `drave.git`) ; pas renommé. |
@@ -364,6 +375,8 @@ comprendre les décisions, pas pour orienter les suivantes.
 | **D20 — Évolution autonome** | Chaque régime a sa **route d'évolution propre**, en plus de l'enrichissement par promotion. |
 | **D21 — Auto-exploitation** | Chaque **preuve** ouvre une **optimisation** (réécriture, réflexion, extraction) ; le maillon est **à faire**. |
 | **D22 — NIPADA source** | `nipada-public` = savoir **commun** ; **forks privés** = savoir **confidentiel** ; Drave-natif consomme les deux. |
+| **D23 — Unité de promotion** | Le **fait** : un modèle, un module de patchage ou une fonction ne montent que par le fait qui les justifie. L'utilité **motive** ; le fait **autorise**. |
+| **D24 — Hôte** | **Drave est l'hôte, toujours** : les modules Panini s'exécutent dans Drave. Couplage **hôte / invité**, unidirectionnel. |
 
 ### 6.2 Point d'intégrité — constat corrigé
 
@@ -385,12 +398,11 @@ une réécriture.
 | # | Question | Enjeu |
 |---|---|---|
 | **Q7** | drave-structures : qui consomme la banque validée, et dans quelle boucle ? — **ouverte**, à traiter avec la révision Drave (D11) | boucle de données Drave |
-| **Q9** | Drave appelle-t-il Panini-FS et OntoWave ? Si oui, sous quelle forme — import, CLI, service ? | branchement des services §1.5 |
+| **Q9** | Drave héberge-t-il **aussi** Panini-FS et OntoWave, ou seulement les modules de régime ? | sort des services |
 | **Q10** | Le miroir nipada-public publie-t-il tout le dépôt ou seulement les artefacts versionnés ? À quelle fréquence, depuis quelle branche du labo ? | réglage du miroir D10 |
 | **Q11** | Les modules **neuronaux** sont-ils développés dans Panini, dans Drave, ou ailleurs ? — leur **exécution** est portée par Drave, dans tous les régimes | origine des modules |
 | **Q12** | L'« intersection de faits qui annulent les erreurs » : **conjonction logique** (productrice de certitude) ou **triangulation pondérée** (productrice de confiance) ? | soundness du régime flou |
-| **Q13** | **Protocole de promotion** : qui décide, sur quels tests, et à quel moment un module passe de neuronal à flou, puis au noyau ? | l'échelle de promotion |
-| **Q14** | **Couplage Drave ↔ Panini** : Drave charge-t-il les modules Panini (plugin), ou Panini appelle-t-il Drave (moteur) ? | forme du couplage D3 |
+| **Q13** | **Protocole de promotion** : qui décide, et à quel moment un fait passe de proposition à hypothèse qualifiée, puis à certitude ? — l'unité est **le fait** (D23) | l'échelle de promotion |
 | **Q15** | **Seuil de non-couverture** : à partir de combien de patchs par contenu considère-t-on que le dictionnaire ne couvre pas ? — la production des patchs est **automatique**, côté encodeur | statut des patchs |
 | **Q19** | **Confidentialité** : publier un dictionnaire dérivé d'un corpus privé peut-il le divulguer ? Quelle règle de séparation public / privé, et que publie-t-on d'un dictionnaire privé ? | fuite par le dictionnaire |
 | **Q20** | Que publie exactement `nipada-public` : le graphe, la spécification API, et/ou les **fonctions** du dictionnaire ? | contenu de la face publique |
@@ -398,6 +410,7 @@ une réécriture.
 | **Q22** | **Drave-natif** remplace-t-il Drave, ou en est-il une branche/version ? | continuité du moteur |
 | **Q23** | Comment les **forks privés** se synchronisent-ils avec `nipada-public` (rebase/merge), et que publie-t-on du delta ? | savoir confidentiel |
 | **Q24** | « La compréhension est la compression qui survit à la promotion » : quel **test** distingue une fonction qui comprend d'une qui mémorise ? | critère de l'intelligence |
+| **Q25** | Quel **domaine de validité** doit porter le fait qui promeut un module de patchage ? Sans domaine explicite, « ça marche sur le corpus » n'est pas un fait. | portée du fait |
 
 ---
 
