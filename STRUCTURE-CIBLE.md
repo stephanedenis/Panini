@@ -120,7 +120,7 @@ Deux chantiers ne se bloquent jamais : ils passent par les contrats (§3). **Pas
 
 | # | Phase | Durée | Geste | Risque |
 |---|---|---|---|---|
-| **0** | **La spec** | 1 j | Élaguer `Panini` en spec ; y mettre les 4 fichiers + `DECISIONS.md` + `repos.yaml`. Tous les dépôts ajoutent un pointeur de 5 lignes. | nul |
+| **0** | **La spec** | 1 j | **Poser** la spec dans `Panini` : `DECISIONS.md`, `repos.yaml`, pointeur de 5 lignes dans chaque dépôt. **Aucune suppression** à ce stade. | nul |
 | **1** | **L'archive** | 3 j | Créer `Panini-Archive` et `Drave-Archive` ; y déplacer archives, journaux, rapports, `legacy/`, `tech/node/`. | faible |
 | **2** | **Le noyau** | 1 sem | `git subtree split -P src/nipada/formalkernel` → `Panini-Kernel` ; `tests/formal/`, `docs/noyau/`. | moyen |
 | **3** | **Nipada-Lab** | 1 sem | `git subtree split -P nipada` → `Nipada-Lab` ; l'encyclopédie part en données. | moyen |
