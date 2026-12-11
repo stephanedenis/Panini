@@ -1,6 +1,6 @@
 # Écosystème Panini ↔ Drave — carte des projets
 
-**Version** : 0.11 — Q13/Q14 : le fait comme unité de promotion, Drave comme hôte
+**Version** : 0.12 — Q22/Q25 : « natif » = qualité de modèle, MoE et domaine de validité
 **Date** : 2026-12-11
 **Statut** : **descriptif**, non normatif. Ce fichier dit *qui fait quoi et comment les projets se
 lient* ; il ne tranche aucune décision de fond. En cas de conflit, `CONTEXTE-IA.md` fait foi.
@@ -59,15 +59,18 @@ une intention — et le maillon est **entièrement à faire**.
 > est une **addition** à la doctrine — amendement proposé, non appliqué. Statut logique de
 > l'intersection : **Q12**.
 
-### 1.2 Drave — la colle, et Drave-natif — le moteur
+### 1.2 Drave — l'hôte, la colle et les modèles natifs
 
-**Drave = moteur IA.** Dans son état actuel, c'est la **colle** : il n'**est** aucun des trois
-régimes, il fonctionne **dans tous**, et il permute les modules dont le modèle est promu. Sa cible
-est **Drave-natif** : un moteur **optimisé multi-mode** qui exécute nativement les trois régimes —
-neuronal, flou, noyau.
+**Drave = moteur IA, et l'hôte.** Il n'**est** aucun des trois régimes : il fonctionne **dans tous**,
+et il permute les modules dont le **fait** est promu.
 
-**NIPADA est une source pour Drave-natif.** `nipada-public` porte le **savoir commun et public** ;
-des **forks privés** de `nipada-public` portent le **savoir confidentiel** et les dépôts privés. Le
+**« Natif » est une qualité du modèle, pas un second moteur.** Drave charge des modèles **standard**
+(importés, non natifs) ; un modèle est **natif Drave** quand il est stocké dans le **format propre à
+Drave** et exploite l'architecture par **flux d'événements**. Un modèle natif peut être **neuronal,
+flou ou noyau** : le multi-mode est l'éventail des régimes, pas une propriété du moteur.
+
+**NIPADA est une source pour Drave.** `nipada-public` porte le **savoir commun et public** ; des
+**forks privés** de `nipada-public` portent le **savoir confidentiel** et les dépôts privés. Le
 moteur consomme les deux, et ne publie que ce que la branche publique autorise.
 
 ```mermaid
@@ -89,11 +92,13 @@ flowchart LR
 > c'est une **incorporation**. La forme du chargement reste à définir ; le sort des services est
 > **Q9**.
 
-> **Drave-natif (cible)** : l'optimisation multi-mode — les trois régimes exécutés nativement, sans
-> adaptateurs. C'est là que se joue la **rapidité** : le noyau y est **exploité** (réécriture,
-> réflexion, extraction), pas seulement vérifié. Conséquence de D23 : il tient un **registre des
-> faits** et ne permute un module que sur le **fait** qui le justifie. Relation avec Drave actuel :
-> **Q22**.
+> **Optimisation par MoE (Q25).** Drave s'optimise en **mixture d'experts** : chaque expert est un
+> module spécialisé sur un **domaine**, et le routage est justifié par le **domaine de validité des
+> faits** — un expert dont le fait vaut sur `D` traite `D`. Deux routages coexistent : **appris**
+> (exploration, instrument) et **fondé sur les faits** (garantie).
+
+> **Conséquence de D23.** Drave tient un **registre des faits** et ne permute un module que sur le
+> **fait** qui le justifie.
 
 ### 1.3 Panini-FS — la compression à dictionnaire sémantique
 
@@ -254,7 +259,7 @@ régimes.
 | Projet | Emplacement | Rôle | Dernier commit | État |
 |---|---|---|---|---|
 | **Drave** | `Qtrinet/` | **moteur d'inférence par flots** : bus d'événements, blocs substituables, AER | 2026-12-11 | actif |
-| **Drave-natif** (cible) | à situer | **moteur optimisé multi-mode** : neuronal, flou et noyau exécutés nativement | — | **cible** — D19 |
+| **Modèles natifs Drave** | format Drave | **qualité, pas un projet** : stockés au format Drave, optimaux sur les flux | — | D19 |
 | **drave-structures** | `Qtrinet/tools/structures/` | banc d'interprétations candidates → banque de structures validées | 2026-11-20 | actif |
 
 `drave-structures` est un submodule de Drave (URL locale). Sa sortie — des structures validées par
@@ -371,12 +376,13 @@ comprendre les décisions, pas pour orienter les suivantes.
 | **D16 — Boucle de versionnement** | Patchs dans le contenu → détection → **fonction** → `Dᵢ₊₁` → ré-encodage. **Extension conservatrice** ; les fonctions apprises sont des **candidats**, pas des formes du noyau. |
 | **D17 — Versionnement** | **git** : une version = un commit/tag ; une archive référence le **SHA** de son dictionnaire ; **branches privées** pour les corpus privés ; **rebase** = ré-encodage vérifié. |
 | **D18 — Évaluation** | Corpus public **inédit** (ex. [Nemotron](https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets)) **disjoint** de l'apprentissage ; une affirmation publique exige une preuve publique. |
-| **D19 — Drave-natif** | **Cible** de Drave : moteur **optimisé multi-mode** (neuronal, flou, noyau) exécutés nativement. |
+| **D19 — « Natif »** | **Qualité d'un modèle** : format propre à Drave + usage optimal des flux. Pas un second moteur ; Drave charge aussi des modèles **standard**. |
 | **D20 — Évolution autonome** | Chaque régime a sa **route d'évolution propre**, en plus de l'enrichissement par promotion. |
 | **D21 — Auto-exploitation** | Chaque **preuve** ouvre une **optimisation** (réécriture, réflexion, extraction) ; le maillon est **à faire**. |
-| **D22 — NIPADA source** | `nipada-public` = savoir **commun** ; **forks privés** = savoir **confidentiel** ; Drave-natif consomme les deux. |
+| **D22 — NIPADA source** | `nipada-public` = savoir **commun** ; **forks privés** = savoir **confidentiel** ; **Drave** consomme les deux. |
 | **D23 — Unité de promotion** | Le **fait** : un modèle, un module de patchage ou une fonction ne montent que par le fait qui les justifie. L'utilité **motive** ; le fait **autorise**. |
 | **D24 — Hôte** | **Drave est l'hôte, toujours** : les modules Panini s'exécutent dans Drave. Couplage **hôte / invité**, unidirectionnel. |
+| **D25 — MoE** | Drave s'optimise en **mixture d'experts** ; le **domaine de validité des faits** est la clé de routage. |
 
 ### 6.2 Point d'intégrité — constat corrigé
 
@@ -403,14 +409,13 @@ une réécriture.
 | **Q11** | Les modules **neuronaux** sont-ils développés dans Panini, dans Drave, ou ailleurs ? — leur **exécution** est portée par Drave, dans tous les régimes | origine des modules |
 | **Q12** | L'« intersection de faits qui annulent les erreurs » : **conjonction logique** (productrice de certitude) ou **triangulation pondérée** (productrice de confiance) ? | soundness du régime flou |
 | **Q13** | **Protocole de promotion** : qui décide, et à quel moment un fait passe de proposition à hypothèse qualifiée, puis à certitude ? — l'unité est **le fait** (D23) | l'échelle de promotion |
-| **Q15** | **Seuil de non-couverture** : à partir de combien de patchs par contenu considère-t-on que le dictionnaire ne couvre pas ? — la production des patchs est **automatique**, côté encodeur | statut des patchs |
+| **Q15** | **Seuil de non-couverture** : à partir de combien de patchs par contenu considère-t-on que le dictionnaire ne couvre pas ? — la production des patchs est **automatique**, côté encodeur ; **même seuil que Q25** | statut des patchs |
 | **Q19** | **Confidentialité** : publier un dictionnaire dérivé d'un corpus privé peut-il le divulguer ? Quelle règle de séparation public / privé, et que publie-t-on d'un dictionnaire privé ? | fuite par le dictionnaire |
 | **Q20** | Que publie exactement `nipada-public` : le graphe, la spécification API, et/ou les **fonctions** du dictionnaire ? | contenu de la face publique |
 | **Q21** | Par quoi commence l'**auto-exploitation du noyau** : réécriture, réflexion, extraction, cache ? | premier maillon de la rapidité |
-| **Q22** | **Drave-natif** remplace-t-il Drave, ou en est-il une branche/version ? | continuité du moteur |
 | **Q23** | Comment les **forks privés** se synchronisent-ils avec `nipada-public` (rebase/merge), et que publie-t-on du delta ? | savoir confidentiel |
 | **Q24** | « La compréhension est la compression qui survit à la promotion » : quel **test** distingue une fonction qui comprend d'une qui mémorise ? | critère de l'intelligence |
-| **Q25** | Quel **domaine de validité** doit porter le fait qui promeut un module de patchage ? Sans domaine explicite, « ça marche sur le corpus » n'est pas un fait. | portée du fait |
+| **Q25** | **Frontière du domaine** : quel **seuil de patchs** définit l'appartenance à `D` (même seuil que Q15), et comment `D` est-il **vérifié à l'exécution** pour router les experts ? | routage MoE |
 
 ---
 

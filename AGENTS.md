@@ -75,8 +75,9 @@
   posée reçoit **prouvé / réfuté / inconnu***.
 - **Drave** (`../Qtrinet/`) est l'**hôte, toujours** : les modules Panini s'exécutent dans Drave, qui
   fonctionne dans les trois régimes et **permute** les modules dont le fait est promu ; la promotion
-  ultime aboutit au noyau. Cible : **Drave-natif**, moteur optimisé multi-mode (neuronal, flou,
-  noyau).
+  ultime aboutit au noyau. Il charge des modèles **standard** et des **natifs** (format Drave,
+  optimaux sur les flux) — « natif » est une **qualité du modèle**, pas un second moteur.
+  Optimisation par **MoE**, routage par le **domaine de validité** des faits.
   **Panini-FS** est l'**application** : compression à **dictionnaire = noyau + NIPADA** ; le flou est
   dans l'encodage, la **fermeture est déterministe** ; les patchs voyagent avec le contenu et
   **signalent** les motifs à ajouter au dictionnaire (`Dᵢ₊₁`) ; versions = **commits git** (SHA
