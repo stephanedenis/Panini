@@ -50,14 +50,17 @@ chore(archive): retire legacy/ et docs/archive/ — contenu au tag archive-2026-
 
 Total retiré : **3 766 fichiers**.
 
-### 3.2 `research` (Panini-Research) — à faire
+### 3.2 `research` (Panini-Research) — **fait et publié le 2026-12-11**
 
-| Ensemble | Chemin | Fichiers | Sort |
+Tag `archive-2026-12-11` (`e10d695e6`), branche `chore/archive-2026-12-11` (poussée), commit de
+retrait `e9b29bab5`, pointeur parent `Panini@9fb25faa`. 74 708 → **24 616** fichiers suivis.
+
+| Ensemble | Chemin | Fichiers | État |
 |---|---|---:|---|
-| Archives de sessions | `archives/` | **44 063** | tag + retrait |
-| Prototype Node | `tech/node/` | 5 888 | tag + retrait |
-| Temporaires | `temp/` | 141 | tag + retrait |
-| Encyclopédie | `nipada/encyclopedia/` | 18 608 | **pas une archive** : release → `Nipada-Public` |
+| Archives de sessions | `archives/` | **44 063** | **retiré** |
+| Prototype Node | `tech/node/` | 5 888 | **retiré** |
+| Temporaires | `temp/` | 141 | **retiré** |
+| Encyclopédie | `nipada/encyclopedia/` | 18 608 | **conservé** — release à faire vers `Nipada-Public` |
 
 ### 3.3 `Qtrinet` (Drave) — à faire
 
